@@ -5,6 +5,7 @@ import {
   type ReactNode,
 } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { QRCodeSVG } from "qrcode.react";
 import { readFileSync } from "node:fs";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import type { Pin } from "@shazhou/pinboard-contracts";
@@ -103,6 +104,60 @@ const flush = async () => {
 };
 
 describe("detail-only access interaction", () => {
+  it("shows the public pin's share URL and QR code, then removes both when private", () => {
+    current = { ...original, visibility: "public" };
+    const link = `http://local.test/share/${original.cid}`;
+    const markup = renderToStaticMarkup(render());
+    expect(markup).toContain(
+      renderToStaticMarkup(
+        <QRCodeSVG
+          value={link}
+          size={192}
+          marginSize={4}
+          level="M"
+          bgColor="#ffffff"
+          fgColor="#000000"
+          role="img"
+          title="Share link QR code"
+        />,
+      ),
+    );
+    expect(markup).toContain(`<a href="${link}">${link}</a>`);
+    current = original;
+    expect(renderToStaticMarkup(render())).not.toContain("share-qr");
+  });
+
+  it("encodes the publication follow URL rather than its fixed revision and skips closed dialogs", () => {
+    const props = {
+      open: true,
+      kind: "publication" as const,
+      id: "publication",
+      item: { ...original, visibility: "public" as const },
+      revision: 3,
+      onClose: () => {},
+      onSaved: vi.fn(),
+    };
+    const markup = renderToStaticMarkup(AccessDialog(props));
+    expect(markup).toContain(
+      renderToStaticMarkup(
+        <QRCodeSVG
+          value="http://local.test/p/publication"
+          size={192}
+          marginSize={4}
+          level="M"
+          bgColor="#ffffff"
+          fgColor="#000000"
+          role="img"
+          title="Follow link QR code"
+        />,
+      ),
+    );
+    expect(markup).toContain("Copy fixed v3 link");
+    expect(
+      renderToStaticMarkup(AccessDialog({ ...props, open: false })),
+    ).not.toContain("share-qr");
+  });
+
   it("waits for successful save, retains original state on failure and retries with fresh confirmation", async () => {
     let fail!: (error: Error) => void;
     host.fetch.mockImplementationOnce(

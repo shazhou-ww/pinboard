@@ -90,6 +90,12 @@ original state visible, reports an error and permits retry. Private link copies
 grant no access. Protected share pages return a generic unavailable/login prompt
 without confirming private metadata or existence.
 
+For public items, **Access and sharing** also displays a locally generated QR
+code and the matching share URL for scanning on another device. Pins use their
+share link; Publications use their follow link, not a fixed revision. Private
+items show no QR code, and making an item private removes it. QR generation does
+not send links to an external service or change access permissions.
+
 ## HTTP, CLI and MCP
 
 `PATCH /api/pins/:cid/visibility` and `PATCH /api/publications/:id/visibility`

@@ -39,6 +39,7 @@ catalog:
   hono: ^4.13.13
   prettier: ^3.9.10
   react: ^19.3.0
+  qrcode.react: ^4.2.0
   react-dom: ^19.3.0
   turbo: ^2.11.10
   typescript: ^6.0.3

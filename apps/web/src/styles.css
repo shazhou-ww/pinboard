@@ -1654,6 +1654,28 @@ body:has(.canvas-dialog[open]) {
   border-radius: 6px;
   font-size: 13px;
 }
+.share-qr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+.share-qr svg {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+}
+.share-qr figcaption {
+  flex: 1 1 180px;
+  min-width: 0;
+  font-size: 13px;
+}
+.share-qr a {
+  display: block;
+  overflow-wrap: anywhere;
+}
 .canvas-dialog.settings-dialog[open] {
   display: flex;
   flex-direction: column;

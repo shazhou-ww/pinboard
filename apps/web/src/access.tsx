@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import type { Visibility } from "@shazhou/pinboard-contracts";
 import { Dialog } from "./dialog.js";
 import { requestJson } from "./manager.js";
@@ -105,6 +106,26 @@ export function AccessDialog<T extends { visibility: Visibility }>({
         Shared bytes may remain public through other public references. Existing
         downloads, caches and external copies cannot be recalled.
       </p>
+      {open && item.visibility === "public" && (
+        <figure className="share-qr">
+          <QRCodeSVG
+            value={link}
+            size={192}
+            marginSize={4}
+            level="M"
+            bgColor="#ffffff"
+            fgColor="#000000"
+            role="img"
+            title={publication ? "Follow link QR code" : "Share link QR code"}
+          />
+          <figcaption>
+            <span>
+              Scan to open {publication ? "this publication" : "this pin"}
+            </span>
+            <a href={link}>{link}</a>
+          </figcaption>
+        </figure>
+      )}
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       <div className="actions">
